@@ -302,5 +302,8 @@ The robot knows its end effector position. But because we don't have enough ram 
 
 To prevent the robot from exerting too much force (and hopefully increase the lifetime of the actuators), we enforce the commanded position to be inside a sphere centered around the current position, This makes the robot have lower joint acceleration but this also make the robot less precise in fast inverse kinematic response (aka it has more trouble holding position when you change orientation), you can control this sphere radius in the source code to trade-off precision for "max joint force"
 
+## Packaging 
 
+For one arm everything can be tightly folded in a cardboard box of size 320mm x 250mm x 125mm (height). 
+If you need to ship it you probably need to add some extra layer of protection.
 
