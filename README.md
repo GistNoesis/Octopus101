@@ -15,7 +15,7 @@ Disclaimer : Even though all components are off the shelf and plug and play, thi
 
 What is recommended is that you use a state of the art model you trust to customize it for your need. This repository can be used as a starting template.
 
-The robot arm are crap, but it's good crap.
+The robot arms are crap, but it's good crap.
 
 It has backlash and it is fragile but it is quite precise.
 
