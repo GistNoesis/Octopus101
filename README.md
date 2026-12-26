@@ -74,11 +74,11 @@ You only need a soldering iron to attach to the buck converter. You can probably
 
 # State of home robotics : 
 
-Home robotics and DIY community is being killed actively by legislators in europe by the small package tax. The extra 5€ import tax per line of item sums up quickly. There is also the whole packaging tax mess when you sell products.
+Home robotics and DIY community is being killed actively by legislators in Europe by the small package tax. The extra 5€ import tax per line of item sums up quickly. There is also the whole packaging tax mess when you sell products.
 
 Similarly tech-giant organized RAM-Pocalypse forced the design : we only use 512Ko ram and 1.2MB flash a few years ago this would have used something like a raspberry pi or a pi-zero but keeping prices low mean using a microcontroller instead of a computer (or a board which has both with one for real time operations and the other for normal os functions)
 
-Little Timmy can't have a computer for Christmas so a 24OMhz robot arm will have to do more than one hunded times what's needed to go to the moon and back
+Little Timmy can't have a computer for Christmas so a 240Mhz robot arm will have to do more than one hundred times what's needed to go to the moon and back
 
 The alternative for this so101 robot is using neural network policies but they need local computers but are able to provide dynamic behavior. Here we are aiming for a more robotic looking control where we stream back and forth actions to the cloud, things like catching ball in the air will probably be hard to do, but things like pick and place or folding clothes can probably be done today with current hardware using frontier lab model.
 
