@@ -46,9 +46,9 @@ See Pictures folder in this repo (for more picture of the computer boxes and ass
 
 See Youtube demonstration. 
 
-[![Octopus101 demo](https://youtube.com)](https://www.youtube.com/watch?v=H9une_cbplI)
+[![Octopus101 demo](https://img.youtube.com/vi/H9une_cbplI/hqdefault.jpg)](https://www.youtube.com/watch?v=H9une_cbplI)
 
-Can't get the thumbnail to show-up properly :
+If the above thumbnail doesn't show-up properly here is the direct link :
 https://www.youtube.com/watch?v=H9une_cbplI
 
 
