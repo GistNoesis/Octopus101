@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-labelledby="ttl">
+  <title id="ttl">Octopus stencil (solid, hole-free)</title>
+
+  <!-- All shapes share one fill and overlap the head, so the union is a single
+       connected silhouette. Keep fill-rule="nonzero" (default): overlapping
+       subpaths then UNION instead of punching holes. -->
+  <g fill="#000000" fill-rule="nonzero">
+
+    <!-- tentacles, right side -->
+    <path d="M280 228 A406 406 0 0 1 280 424 A485 485 0 0 1 280 228 Z"/>
+    <path d="M302 222 A252 252 0 0 1 340 400 A465 465 0 0 1 302 222 Z"/>
+    <path d="M330 214 A191 191 0 0 1 406 352 A315 315 0 0 1 330 214 Z"/>
+    <path d="M348 202 A156 156 0 0 1 452 286 A228 228 0 0 1 348 202 Z"/>
+
+    <!-- tentacles, left side (mirror) -->
+    <g transform="translate(512,0) scale(-1,1)">
+      <path d="M280 228 A406 406 0 0 1 280 424 A485 485 0 0 1 280 228 Z"/>
+      <path d="M302 222 A252 252 0 0 1 340 400 A465 465 0 0 1 302 222 Z"/>
+      <path d="M330 214 A191 191 0 0 1 406 352 A315 315 0 0 1 330 214 Z"/>
+      <path d="M348 202 A156 156 0 0 1 452 286 A228 228 0 0 1 348 202 Z"/>
+    </g>
+
+    <!-- head: dome that swallows every tentacle root -->
+    <path d="M256 102 C330 102 382 150 382 202 C382 240 352 262 314 262
+             L198 262 C160 262 130 240 130 202 C130 150 182 102 256 102 Z"/>
+  </g>
+</svg>

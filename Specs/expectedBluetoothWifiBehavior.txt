@@ -1,0 +1,14 @@
+On the esp32 there is only a single radio which needs to be shared between bluetooth and wifi.
+On the esp32 this is controlled by disable the wifi powersaving mode to have high performance but it is only available when bluetooth is turned off.
+
+To get enhanced performance for the wifi tunnel (and have latency of ~10-20ms without jitter, it is best to disable the bluetooth).
+
+But when we disable the bluetooth we can't use the remote anymore.
+
+One correct behavior which have good user experience is : 
+
+-When an arm has enabled receptive mode then turned off the bluetooth remote, then the esp32 should turn off the bluetooth, and disable wifi power saving. As long as we are actively receiving position transmission we keep the tunnel in high performance. But if the emitter stop sending position for 5 seconds (keep alive from the emitter don't count for this purpose), then the receiver should enable back the wifi power saving, then enable the bluetooth to allow for the remote to be reconnected. If when the receptive remote is still off the emissive side starts emitting again, then we should disable bluetooth and enable wifi power saving to go back to high performance wifi tunnel mode.
+
+-On the emissive arm, we should only turn off the bluetooth when the arm is in emissive mode and torque disabled. Then we disable the bluetooth and disable wifi power saving to have the best performance. If we don't receive keep alive from the receptive side for more than 5 seconds then we should enable wifi power saving and enable bluetooth, so that the remote could take back control.
+
+-Bluetooth can always be turned off and on from the wifi interface. In the wifi interface we can also monitor to see whether bluetooth is active or not.

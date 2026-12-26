@@ -1,0 +1,15 @@
+Wifi network should start on boot if the flag startwifionboot is set to true
+
+If the flag is set to false.
+The wifi of the board should start on the first press of either up or down.
+
+The wifi should then join the network whose named, password and canal are configured in the source code if the network already exist in the air. Otherwise it should create the network and assume the role of access point. 
+
+When arms use the wifi tunnel and switch roles from emmission to reception or reception to emission, it should not change the current wifi roles like being an Access point or a guest. But everytime we are pressing the up or down button we should check the status of the network.
+
+Once the wifi network is up arms should exchange keep alive messages one message every two seconds.
+
+Keep alive messages should be sent over udp without ACK.
+
+
+The startwifionboot should be turned on, if the allowed list is empty and allownewbluetoothconnection is false otherwise we get locked out of the wifi interface configuration and have to reflash the board to be able to turn wifi back on. So we should prevent this locked-out configuration by turning startwifionboot on if this situation ever occur (if could occur from multiple distinct way so it is best to have a method areWeInALockedOutOfWifiConfiguration() which return true or false and turn the flag on if it is true when we modify a setting which could result in a lockedOutWifiConfiguration (we don't want to use the limited number of flash write so this writes should not occur in a loop (even an unexpected loop like an unvolontary boot loop) ) )  
