@@ -21,18 +21,19 @@ It has backlash and it is fragile but it is quite precise.
 
 You can link two arms with a wifi tunnel so that one arm follow the other. You can record one video sequence. Or a sequence of pose.
 
-It features multiple drive modes : - either drive each of the 6 axis with a corresponding controller axis
-								   - Inverse kinematic control xyz45 to easily decouple the movement between position and orientation and follow a cartesian grid
-								   - Inverse kinematic control thetaRz45 to follow a polar grid
+It features multiple drive modes :<br>
+	-Either drive each of the 6 axis with a corresponding controller axis<br>
+	-Inverse kinematic control xyz45 to easily decouple the movement between position and orientation and follow a cartesian grid<br>
+	-Inverse kinematic control thetaRz45 to follow a polar grid<br>
 There are no cameras. You can drive the robot arm with some PS3 controller (or other bluetooth controller).
 
-If you want to drive the robot Arm with an AI you can add some external camera or wrist camera and expose the wifi interface to a LLM for driving. There are some minimal starting template in robotarmAgent where you can experiment for advanced AI usage with either a harness, or a bridge and have a custom harness be devellopped automatically by an agent inside a VM or in the cloud using a Recursive Self Improvement process. You probably need some LLM which has received some robotics fine tuning. (Note that the minimal robotBridge.py currently doesn't use any encryption). 
+If you want to drive the robot Arm with an AI you can add some external camera or wrist camera and expose the wifi interface to a LLM for driving. There are some minimal starting template in robotarmAgent where you can experiment for advanced AI usage with either a harness, or a bridge and have a custom harness be developed automatically by an agent inside a VM or in the cloud using a Recursive Self Improvement process. You probably need some LLM which has received some robotics fine tuning. (Note that the minimal robotBridge.py currently doesn't use any encryption). 
 
-Alternatively you can use an App on the phone and the phone camera. (Not devellopped yet and it may require either multiple wifi interface or welcoming your arm in your local wifi network)
+Alternatively you can use an App on the phone and the phone camera. (Not developed yet and it may require either multiple wifi interface or welcoming your arm in your local wifi network)
  
 # Pictures :
 
-See Picures folder (for the computer boxes and assembly)
+See Pictures folder (for the computer boxes and assembly)
  
  
 # Video :
@@ -46,23 +47,23 @@ https://www.youtube.com/watch?v=H9une_cbplI
 
 Each arm needs its computer box.
 
-So101 arm = 6x STS3215-C018 servos  ~100€
-PLA+     ~20€
-1x feetech urt-2 ~7€
-1x ESP32 WRoom DevKit v1 ~7€
-2x fuse box.
-1x less than 6A fuse (NOT TESTED for how hot things could get when we really draw this current)
-1x 0.2A fuse (NOT TESTED for how hot things could get when we really draw this current)
-1x emergency stop button
-1x 12V dc 10A rated barrel jack 5.5mm x 2.5mm  (the 2.1mm are not able to safely carry 10A)
-1x 5V DC-DC buck converter ~3€
-1x power supply 12V 10A ~20€
-6x female-female 15cm dupont wire 
-2x Wago connectors 3
-1x (optionnal 45cm sleeve (consider heat dissipation and non-flammable) )  ~5€
-4x brass inserts
-4x m3 screws
-1x 50mm C-Clamp
+So101 arm = 6x STS3215-C018 servos  ~100€ <br>
+PLA+     ~20€ <br>
+1x feetech urt-2 ~7€ <br>
+1x ESP32 WRoom DevKit v1 ~7€ <br>
+2x fuse box. <br>
+1x less than 6A fuse (NOT TESTED for how hot things could get when we really draw this current) <br>
+1x 0.2A fuse (NOT TESTED for how hot things could get when we really draw this current) <br>
+1x emergency stop button <br>
+1x 12V dc 10A rated barrel jack 5.5mm x 2.5mm  (the 2.1mm are not able to safely carry 10A) <br>
+1x 5V DC-DC buck converter ~3€ <br>
+1x power supply 12V 10A ~20€ <br>
+6x female-female 15cm dupont wire <br>
+2x Wago connectors 3 <br>
+1x (optionnal 45cm sleeve (consider heat dissipation and non-flammable) )  ~5€ <br>
+4x brass inserts <br>
+4x m3 screws <br>
+1x 50mm C-Clamp <br>
 
 Having an extra feetech urt-2 is always good if you want to connect the arm directly to the computer for the calibration procedure, otherwise you should calibrate your arm before assembling it, or write custom code.
 
@@ -90,7 +91,7 @@ Of course there are all the advantages of local processing to privacy if you hav
 # About inverse kinematic : 
 The point we control is a simplified special point : the projection of the fixed jaw tip on the last rotation axis. This allows to have closed formulas. But this mean that when we rotate the object around this point. 
 
-We have also developped (but don't use (see flags) ) some more general inverse kinematic control where we control the fixed jaw tip. This make the problem much more complex and we have to resort to an iterative method : levemberg marquardt. As this is a local method, one way to globalize it is to start from a starting point close to the solution. So one way to solve it globally is to have a table of starting position and associated solution : Inverting the forward kinematic with a table and finishing it up with Levemberg marquardt. This table use a lot of RAM so we rather use the simplified version. But this more generic version would allow to turn around the center of gravity of an object hold in the gripper or pointing a camera like chicken-head stabilization. You can see more in testSuiteReports/ik and testSuiteReports/ik_nbhd The more recent esp32-S3 board have hardware cpu ops (simd) which can make this sort of numerical work 10x faster if you optimize for it. (But the esp32-S3 bluetooth is less compatible with older remote controller)
+We have also developed (but don't use (see flags) ) some more general inverse kinematic control where we control the fixed jaw tip. This make the problem much more complex and we have to resort to an iterative method : levemberg marquardt. As this is a local method, one way to globalize it is to start from a starting point close to the solution. So one way to solve it globally is to have a table of starting position and associated solution : Inverting the forward kinematic with a table and finishing it up with Levemberg marquardt. This table use a lot of RAM so we rather use the simplified version. But this more generic version would allow to turn around the center of gravity of an object hold in the gripper or pointing a camera like chicken-head stabilization. You can see more in testSuiteReports/ik and testSuiteReports/ik_nbhd The more recent esp32-S3 board have hardware cpu ops (simd) which can make this sort of numerical work 10x faster if you optimize for it. (But the esp32-S3 bluetooth is less compatible with older remote controller)
 
 # About the test suite :
 
@@ -111,9 +112,9 @@ The trajectory produced can be use to test virtually the advanced control polici
  There is the serialLogger which allows to collect data over usb from multiple boards to be used for debugging. 
 
 # About the controllers :
-The Sony original PS3 controller are really great for this project because they have 6 analog axis (sixaxis) (the action buttons are also analogic). Unfortunately they are no longer produced. Security wise they are also really bad because the pairing protocol is custom and has known weaknesses. The analog values given by the controller varies smoothly over a wide range.
+The Sony original PS3 controller are really great for this project because they have 6 analog axis (sixaxis) (the action buttons are also analogic). Unfortunately they are no longer produced. Security wise they are also really bad because the pairing protocol is custom and has known weaknesses. The analog values given by the controller varies smoothly over a wide range. They should be paired using sixaxispair to write the Bluetooth address of the box (which is reported on boot on the usb, or by scanning your Bluetooth environment)
 
-The PS3 clone controllers you find in the store are mostly chinese crap which are generic "Pro Controller" that don't have analog on L1/L2 R1/R2, and the analog joysticks analog values are really poor. They also don't respect the correct sony protocol. Which means to connect properly you will probably need to pair them with the board which used bluepad32 by pressing a combination like home + R2 to put them in the mode where led 2 and led 3 blink simultaneously. They are probably not as outdated security wise. Pairing doesn't work as good. They are 17€ each and are only good for teaching young kids that never had any controller what a bad controller is.
+The PS3 clone controllers you find in the store are mostly Chinese crap which are generic "Pro Controller" that don't have analog on L1/L2 R1/R2, and the analog joysticks analog values are really poor. They also don't respect the correct Sony protocol. Which means to connect properly you will probably need to pair them with the board which used bluepad32 by pressing a combination like home + R2 to put them in the mode where led 2 and led 3 blink simultaneously. They are probably not as outdated security wise. Pairing doesn't work as good. They are 17€ each and are only good for teaching young kids that never had any controller what a bad controller is.
 
 PS4 controller have been tested and work fine. They only lack analog L1, and analog R1 which have been mapped to the lifting z, and opening the gripper which are the less important axis. These missing analog command can be compensated by pressing and releasing multiple time rapidly for finer control. Pairing works fine.
 
@@ -121,15 +122,15 @@ PS5 controller will probably work fine but they also lack analog L1 and analog R
 
 Alternatively you can use the wifi tunnel and drive the arm with another arm or a leader arm. This is the most intuitive and precise way of doing it.
 
-The controllers also contrain us on the bluetooth technology to use for the esp32. AFAIK We can't use the more recent esp32 s3 which has bluetooth low energy, with controllers (like the PS5 one) which use bluetooth classic.
+The controllers also constrain us on the bluetooth technology to use for the esp32. AFAIK We can't use the more recent esp32 s3 which has bluetooth low energy, with controllers (like the PS5 one) which use bluetooth classic.
 
 # About the wifi tunnel
 
-There is only a single radio on the esp32, so you can't really use bluetooth and wifi at the same time. You can but there is some jitter and latency. If you turn off the remote when there is a wifi tunnel operationnal, the bluetooth is deactivated and wifi power saving mode is desactivated and you get high performance with low jitter. Typically 10ms or 20ms. Where as in low performance you can get occasionnal 300ms gaps. 
+There is only a single radio on the esp32, so you can't really use Bluetooth and wifi at the same time. You can but there is some jitter and latency. If you turn off the remote when there is a wifi tunnel operational, the Bluetooth is deactivated and wifi power saving mode is deactivated and you get high performance with low jitter. Typically 10ms or 20ms. Where as in low performance you can get occasional 300ms gaps. 
 
 The frequency of the message are 100hz.
 
-The tunnel use UDP without retry or acks, and occasionnal keep alive messages are exchanges to detect the state of the connection. Advanced algorithms have not been used to better handle noisy communication channel.
+The tunnel use UDP without retry or acks, and occasional keep alive messages are exchanges to detect the state of the connection. Advanced algorithms have not been used to better handle noisy communication channel.
 
 
 # About Safety :
@@ -138,7 +139,7 @@ DISCLAIMER USE at your own risks
 
 They can pinch and hurt but it shouldn't be too severe (keep pets, babies and fragile objects outside the range of the robot).
 
-You can reduce the factory default torque of the servos during callibration using the "RobotArm" program. But this is only software protection.
+You can reduce the factory default torque of the servos during calibration using the "RobotArm" program. But this is only software protection.
 
 FIRE hazard (DISCLAIMER monitor at all time and use at your own risks) :
 
@@ -169,11 +170,11 @@ Always monitor the robot
 
 CHANGE THE DEFAULT WIFI PASSWORD in esp32robot/configuration.h (it will fail to compile if you don't pick one :) )
 
-Connect to the wifi interface to configure the allow_list for the bluetooth interface
+Connect to the wifi interface to configure the allow_list for the Bluetooth interface
 
 It is designed to use a distinct wifi network. The code was written  by AI and not audited deeply so don't invite potential malware on your wifi network. Use the air gap.
 
-This has a wifi interface where you can set an allow list for the bluetooth devices.
+This has a wifi interface where you can set an allow list for the Bluetooth devices.
 
 Don't put your wifi network and password. Pick anyone you want but have all the arms that needs to communicate on the same network.
 
@@ -196,7 +197,7 @@ I don't depend on huggingface library (the makers of So101
 
 I depend on Qt6 for the UI tools
 
-I have encountered multiple crash in the bluetooth stack. It may be problematic because the esp32 can be updated over the air if some buffer overflow allows you to jump to the low level over the air update functions. One solution to protect against these is to use esp32 provided code signing functionnality to only allow a signed firmware so that an attacker can't update to a rogue firmware (but they are past the scope of this project)
+I have encountered multiple crash in the Bluetooth stack. It may be problematic because the esp32 can be updated over the air if some buffer overflow allows you to jump to the low level over the air update functions. One solution to protect against these is to use esp32 provided code signing functionality to only allow a signed firmware so that an attacker can't update to a rogue firmware (but they are past the scope of this project)
 
 Robotics at home opens the whole can of worms of physical attacks, which are somewhat mitigated by having the arm anchored in place.
 
@@ -209,14 +210,14 @@ Qwen 3.8 27B 3.8 bit quant with llama.cpp (~100tok/s)
 Qwen 4 35BA3B with llama.cpp IQ3 (~150tok/s) and seppia (given that it was originally built by Claude, we can wonder if has it been sabotaged ???, I have not investigated it but it seems to works great and fast)  IQ4_XS quant (~400 tok/s)
 Single pi agent inside a virtual machine which can compile but not test.
 
-Human meat proxy to compile and flash arduino to the real boards and test on real hardware and pressing on the cheap chinese clones remote. 
+Human meat proxy to compile and flash arduino to the real boards and test on real hardware and pressing on the cheap Chinese clones remote. 
 
 Collecting the serial messages from the board and passing them back to the agent.
 
-Providing guidance and encouragemnt, and bullshitting detection. 
+Providing guidance and encouragement, and bullshitting detection. 
 Was impressed by the capacity of the agent to patch bluepad32 library in-place to be able to provide the analog L1 and analog R1 button for the original PS3 controller which was being dropped by the library.
 
-I couldn't get the bluetooth restarting behavior working correctly. I think it has worked at some point but it then lost it and couldn't get it working again. 
+I couldn't get the Bluetooth restarting behavior working correctly. I think it has worked at some point but it then lost it and couldn't get it working again. 
 
 
 ### How to build : 
