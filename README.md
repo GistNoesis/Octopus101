@@ -33,13 +33,22 @@ Alternatively you can use an App on the phone and the phone camera. (Not develop
  
 # Pictures :
 
-See Pictures folder (for the computer boxes and assembly)
- 
- 
+Each arm must have its own computer box
+
+See Pictures folder in this repo (for more picture of the computer boxes and assembly (additional photos will later be in https://github.com/GistNoesis/Octopus101BigFiles  ) )
+
+![Computer box](Pictures/my_photo-151.png)
+
+![Inside the box](Pictures/my_photo-157.png)
+
+
 # Video :
 
-See youtube demonstration. 
+See Youtube demonstration. 
 
+[![Octopus101 demo](https://youtube.com)](https://www.youtube.com/watch?v=H9une_cbplI)
+
+Can't get the thumbnail to show-up properly :
 https://www.youtube.com/watch?v=H9une_cbplI
 
 
@@ -96,8 +105,11 @@ We have also developed (but don't use (see flags) ) some more general inverse ki
 # About the test suite :
 
 https://gistnoesis.github.io/Octopus101BigFiles/testSuiteReports/ds_shipped/dataset.html
+
 https://gistnoesis.github.io/Octopus101BigFiles/testSuiteReports/ik/ik_plot.html
+
 https://gistnoesis.github.io/Octopus101BigFiles/testSuiteReports/ik_nbhd/ik_plot.html
+
 
 The test suite is not released as it is a total mess with lots of dependencies and experiments. But it has produced a few reports that can be shared or used to express intent of what is expected of a test suite to ask AI to build.
 
